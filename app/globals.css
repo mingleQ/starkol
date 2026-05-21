@@ -1,0 +1,78 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #e2e5ee; }
+body {
+  font-family: "Noto Sans SC", "PingFang SC", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  color: #0a1a28;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+.archivo { font-family: "Archivo", system-ui, sans-serif; letter-spacing: -0.01em; }
+.archivo-black { font-family: "Archivo Black", system-ui, sans-serif; letter-spacing: -0.02em; }
+button { font-family: inherit; cursor: pointer; }
+a { -webkit-tap-highlight-color: transparent; }
+
+/* ───────── Hero (首页 /) animations & utilities — ported from design bundle ───────── */
+/* scrolling marquee */
+@keyframes sk-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.sk-marquee-track { animation: sk-marquee 60s linear infinite; will-change: transform; }
+
+/* slow ken-burns on hero image */
+@keyframes sk-kenburns { 0% { transform: scale(1.04) translate(0,0); } 100% { transform: scale(1.12) translate(-1.5%, -1%); } }
+.sk-kenburns { animation: sk-kenburns 22s ease-in-out infinite alternate; }
+
+/* AI chat reveal */
+@keyframes sk-popin { 0% { opacity:0; transform: translateY(8px) scale(.98); } 100% { opacity:1; transform: none; } }
+.sk-popin { animation: sk-popin .42s cubic-bezier(.2,.7,.2,1) both; }
+
+/* blinking caret */
+@keyframes sk-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0; } }
+.sk-caret { display: inline-block; width: .55em; height: 1em; vertical-align: -0.12em; background: currentColor; margin-left: .12em; animation: sk-blink 1s steps(1) infinite; }
+
+/* button hover */
+.sk-btn { transition: transform .18s ease, background .2s ease, color .2s ease, box-shadow .2s ease; }
+.sk-btn:hover { transform: translateY(-1px); }
+.sk-btn:active { transform: translateY(0); }
+
+/* nav link hover underline */
+.sk-nav-link { position: relative; }
+.sk-nav-link::after { content: ""; position: absolute; left: 0; right: 100%; bottom: -6px; height: 2px; background: var(--accent); transition: right .25s ease; }
+.sk-nav-link:hover::after { right: 0; }
+
+/* ruler ticks */
+.sk-ruler-tall {
+  background-image:
+    repeating-linear-gradient(to right, rgba(255,255,255,.5) 0 1px, transparent 1px 80px),
+    repeating-linear-gradient(to right, rgba(255,255,255,.25) 0 1px, transparent 1px 16px),
+    repeating-linear-gradient(to right, rgba(255,255,255,.15) 0 1px, transparent 1px 4px);
+  background-position: 0 100%, 0 100%, 0 100%;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-size: 100% 14px, 100% 9px, 100% 5px;
+}
+
+/* glass card */
+.sk-glass {
+  background: rgba(10, 26, 40, .58);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+/* subtle grain */
+.sk-grain::before {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+  opacity: .14;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 0.7 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* athlete chip hover */
+.sk-chip { transition: background .18s ease, color .18s ease, border-color .18s ease; }
+.sk-chip:hover { background: rgba(255,255,255,.08); }
+
+/* faint horizon glow under hero text */
+.sk-glow {
+  background: radial-gradient(60% 80% at 20% 60%, rgba(9,99,138,.22), transparent 60%),
+              radial-gradient(50% 70% at 80% 30%, rgba(181,109,184,.16), transparent 65%);
+}
